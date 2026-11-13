@@ -14,6 +14,7 @@ CSRF_TRUSTED_ORIGINS = [
     "https://crmonitoramento.omnisistems.com.br",
     "https://crmanutencao.omnisistems.com.br",
     "https://telemetria-telemetria-dashboard.e1tzze.easypanel.host",
+    "https://telemetria.crmedical.com.br/",
     ]
 
 INSTALLED_APPS = [
