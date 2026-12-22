@@ -16,4 +16,5 @@ urlpatterns = [
     path("api/accumulated-history/", views.accumulated_history, name="accumulated_history"),
     path("api/monthly-consumption/", views.monthly_consumption, name="monthly_consumption"),
     path("api/device-connections/", views.device_connections, name="device_connections"),
+    path('api/messejana/', views.api_messejana, name='api_messejana'),
 ]

@@ -460,3 +460,20 @@ def device_connections_page(request):
         request,
         "dashboard/device_connections.html"
     )    
+
+def api_messejana(request):
+    data = r.hget("Usina", "HOSPITAL DE MESSEJANA DR. CARLOS ALBERTO STUDART GOMES")
+
+    if not data:
+        data = r.hget("Central", "HOSPITAL DE MESSEJANA DR. CARLOS ALBERTO STUDART GOMES")
+
+    if not data:
+        return JsonResponse({"error": "Dados não encontrados"}, status=404)
+    
+    hospital_details = json.loads(data) #type: ignore
+
+    return JsonResponse({
+        "hospital": "HOSPITAL DE MESSEJANA DR. CARLOS ALBERTO STUDART GOMES",
+        "flow": hospital_details.get("flow"),
+        "accumulated": hospital_details.get("accumulated")
+    })
